@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+      
+      /* Navigation over image */
+
+.overlay-nav {
+  position: fixed;  /* Changed from absolute to fixed */
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 15px 15px;
+  color: rgb(66, 11, 11);
+  z-index: 1000;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+.navbar-links {
+  display: flex;
+  align-items: center;
+}
+
+.nav-items a {
+ 
+  text-decoration: none;
+  font-weight: bold;
+  padding: 15px 20px;
+  transition: background 0.3s;
+  margin-left: 20px;
+}
+
+.nav-items a:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+  border-radius: 5px;
+}
+
+
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+    .cart-item {
+      display: flex;
+      align-items: center;
+      margin-bottom: 15px;
+      border-bottom: 1px solid #ccc;
+      padding-bottom: 10px;
+    }
+    .cart-item img {
+      width: 100px;
+      height: auto;
+      margin-right: 15px;
+    }
+    .cart-details {
+      flex: 1;
+    }
+    .cart-price {
+      font-weight: bold;
+    }
+    .buttons {
+      margin-top: 20px;
+    }
+    .pay-button, .refresh-button {
+      padding: 10px 15px;
+      font-size: 16px;
+      cursor: pointer;
+      margin-right: 10px;
+      border: none;
+      border-radius: 5px;
+    }
+    .pay-button {
+      background-color: green;
+      color: white;
+    }
+    .refresh-button {
+      background-color: orange;
+      color: white;
+    }
+
+    /* Price Style*/
+.price {
+  font-size: 18px;
+  font-weight: bold;
+  color: green;
+}
+
+.price .big {
+  font-size: 32px;
+  color: black;
+  margin-right: 10px;
+}
+
+.price .small {
+  font-size: 16px;
+  color: gray;
+}
+.add-more-button {
+  background-color: #28a745;
+  color: white;
+  padding: 12px 24px;
+  font-size: 16px;
+  border: none;
+  border-radius: 6px;
+  margin-top: 10px;
+  margin-left: 10px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.add-more-button:hover {
+  background-color: #218838;
+}
+
+.cart-container{
+  top: 200px;
+}
+
+  </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+<nav class="overlay-nav">
+  <i class="fas fa-motorcycle"></i>
+  <div class="navbar-links">
+    <div class="nav-items">
+      <a href="index.html">Home</a>
+      <a href="bikedetail.html">Bike Details</a>
+      <a href="parts.html">Motor Parts</a>
+      <a href="contact.html">Contact Us</a>
+    </div>
+  </div>
+</nav>
+
+
+     <!--cart intro-->
+         <div class="cart-container">
+  <h1>🛒 My Cart</h1>
+
+  <div id="cartItems"></div>
+
+  <p id="totalPrice" style="display: none;"></p>
+
+  <div class="buttons">
+  <button class="refresh-button" onclick="refreshCart()">🔁 Refresh Cart</button>
+  <button class="pay-button" onclick="goToPayment()">💳 Proceed to Payment</button>
+  <button class="add-more-button" onclick="goToParts()">➕ Add More Products</button>
+</div>
+
+</div>
+
+  <script>
+
+    function goToParts() {
+  window.location.href = "parts.html";  // Make sure this matches your actual parts page file name
+}
+
+    
+    function displayCart() {
+      //get all elements
+      const cartItems = JSON.parse(localStorage.getItem("cart")) || [];
+      const cartContainer = document.getElementById("cartItems");
+      const totalPriceElement = document.getElementById("totalPrice");
+      const payButton = document.querySelector(".pay-button");
+
+      let total = 0;
+      cartContainer.innerHTML = ""; // Clear previous items
+
+      //check cart are added or not
+      if (cartItems.length === 0) {
+        cartContainer.innerHTML = "<p>Your cart is empty.</p>";
+        if (payButton) payButton.style.display = "none";
+        if (totalPriceElement) totalPriceElement.style.display = "none";
+        return;
+      }
+
+      cartItems.forEach(item => {
+        total += item.price;
+
+        
+        //<h3> – shows the parts title.
+        //<p> – shows the parts price.
+        const itemDiv = document.createElement("div");
+        itemDiv.className = "cart-item";
+        itemDiv.innerHTML = `
+          <img src="${item.image}" alt="${item.title}">  
+          <div class="cart-details">
+            <h3>${item.title}</h3>
+            <p class="cart-price">₹${item.price}</p>
+          </div>
+        `;
+        cartContainer.appendChild(itemDiv);
+      });
+
+      //price calculation
+      totalPriceElement.style.display = "block";
+      totalPriceElement.textContent = `Total: ₹${total}`;
+      payButton.style.display = "inline-block";
+    }
+
+    function refreshCart() {
+      if (confirm("Are you sure you want to clear your cart?")) {
+        localStorage.removeItem("cart");
+        displayCart();
+      }
+    }
+
+    function goToPayment() {
+      window.location.href = "payment.html";
+    }
+
+    // Load cart items when the page loads
+    window.onload = displayCart;
+  </script>
+</body>
+</html>

@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Bike Modification Parts | MotoCraft</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f9f9f9;
+      padding: 40px;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 30px;
+      color: whitesmoke;
+    }
+
+    .parts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 25px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .part-card {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      overflow: hidden;
+      transition: transform 0.3s;
+    }
+
+    .part-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .part-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+
+    .part-content {
+      padding: 15px;
+      text-align: center;
+    }
+
+    .part-content h4 {
+      margin: 10px 0 5px;
+      color: black;
+    }
+
+    .part-content p {
+      color: #333;
+      font-size: 15px;
+    }
+    .price-section {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .discounted-price {
+      font-weight: bold;
+      color: #e53935;
+    }
+
+    .original-price {
+      text-decoration: line-through;
+      color: #777;
+    }
+
+    .discount {
+      background-color: #4caf50;
+      color: white;
+      font-size: 12px;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    .add-cart-btn {
+      background-color: #ff6600;
+      color: white;
+      padding: 8px 12px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .cart-header {
+  background-color: #1a1a1a;
+  color: white;
+  padding: 15px 30px;
+  display: flex;
+  justify-content: space-between; /* this keeps title on left, cart on right */
+  align-items: center;
+  position: relative;
+}
+
+.cart-info {
+  font-size: 16px;
+  position: absolute;
+  right: 30px; /* push it to the far right corner */
+  top: 50%;
+  transform: translateY(-50%);
+}
+.add-cart-btn {
+      background-color: #ff6600;
+      color: white;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .add-cart-btn:hover {
+      background-color: #e65c00;
+    }
+
+    .proceed-btn {
+      display: block;
+      margin: 20px auto;
+      padding: 12px 30px;
+      background-color: #009688;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .proceed-btn:hover {
+      background-color: #00796b;
+    }
+
+  </style>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!--Navbar-->
+      <nav class="overlay-nav">
+        <i class="fas fa-motorcycle"></i> 
+             <div class="navbar-links">
+                <div class="nav-items">
+                  <a href="index.html">Home</a>
+                  <a href="bikedetail.html">Bike Details</a>
+                   <a href="suggestion.html"> Suggestion</a>
+                  <a href="parts.html">Motor Parts</a>
+                  <a href="contact.html">contact Us</a>
+            </div>
+        </div>
+    </nav>
+
+
+  
+  <div class="cart-header">
+  <h2>Choose Your Bike Modification Parts</h2>
+</div>
+
+  <div class="parts-grid">
+    <div class="part-card">
+      <img src="https://m.media-amazon.com/images/I/81+3OGnGcZL._SY450_.jpg" alt="Prodisc">
+      <div class="part-content">
+        <h4>MIKANIX Carbon Finish Wind Design Front/Rear Pro Disc Wheel Cover 17 Inch Fairing Kit </h4>
+        <div class="price-section">
+          <span class="discounted-price">₹299</span>
+          <span class="original-price">₹1,799.00</span>
+          <span class="discount">-83%</span>
+        </div>
+         <button class="add-cart-btn" onclick="addToCart('Pro Disc', 299,'https://m.media-amazon.com/images/I/81+3OGnGcZL._SY450_.jpg')">Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="part-card">
+      <img src="https://m.media-amazon.com/images/I/41dQhb48nfL._SX300_SY300_QL70_FMwebp_.jpg" alt="Mobileholder">
+      <div class="part-content">
+        <h4>WeCool B3 360° Rotational Mobile Holder for Bike with One-Click Locking,Secure Grip Design</h4>
+        <div class="price-section">
+          <span class="discounted-price">₹789</span>
+          <span class="original-price">₹2,999.00</span>
+          <span class="discount">74%</span>
+        </div>
+         <button class="add-cart-btn" onclick="addToCart('Pro Disc', 789,'https://m.media-amazon.com/images/I/41dQhb48nfL._SX300_SY300_QL70_FMwebp_.jpg')">Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="part-card">
+      <img src="https://m.media-amazon.com/images/I/71CQkzytzwL._SX522_.jpg" alt="exhaust">
+      <div class="part-content">
+        <h4>Universal Carbon Fiber Motorcycle Exhaust Muffler, Racing Sports Silencer Pipe with Fitting Attachments</h4>
+        <div class="price-section">
+          <span class="discounted-price">₹5,050</span>
+          <span class="original-price">₹9,999.00</span>
+          <span class="discount">-49%</span>
+        </div>
+         <button class="add-cart-btn" onclick="addToCart('Pro Disc', 5050,'https://m.media-amazon.com/images/I/71CQkzytzwL._SX522_.jpg')">Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="part-card">
+      <img src="https://m.media-amazon.com/images/I/61dNqdqk-bL._SX679_.jpg" alt="Clutch Lever">
+      <div class="part-content">
+        <h4>Vagary CNC Aluminium Foldable Retractable Brake Clutch Lever for Yamaha Aerox 155 (Blue)</h4>
+        <div class="price-section">
+          <span class="discounted-price">₹3,506</span>
+          <span class="original-price">₹5,999.00</span>
+          <span class="discount">-42%</span>
+        </div>
+         <button class="add-cart-btn" onclick="addToCart('Pro Disc', 3506,'https://m.media-amazon.com/images/I/61dNqdqk-bL._SX679_.jpg')">Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="part-card">
+      <img src="https://m.media-amazon.com/images/I/41kVI-ZboqL._SX300_SY300_QL70_FMwebp_.jpg" alt="Gear Shifter Shoe">
+      <div class="part-content">
+        <h4>Yobbo Bike Lever Gear Shifter Shoe & Boot Protector Cover</h4>
+        <div class="price-section">
+          <span class="discounted-price">₹89</span>
+          <span class="original-price">₹398.00</span>
+          <span class="discount">-78%</span>
+        </div>
+        <button class="add-cart-btn" onclick="addToCart('Pro Disc', 89,'https://m.media-amazon.com/images/I/41kVI-ZboqL._SX300_SY300_QL70_FMwebp_.jpg')">Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="part-card">
+      <img src="https://m.media-amazon.com/images/I/41m2EhP9ztL._SY445_SX342_QL70_FMwebp_.jpg" alt="key lock Cover">
+      <div class="part-content">
+        <h4>Delhi Store94 Ignition On Off Lock Cover Key 1_Way Lock Ring Switch Lock Engine Push/Start/Stop</h4>
+        <div class="price-section">
+          <span class="discounted-price">₹299</span>
+          <span class="original-price">₹469.00</span>
+          <span class="discount">-36%</span>
+        </div>
+        <button class="add-cart-btn" onclick="addToCart('Pro Disc', 299,'https://m.media-amazon.com/images/I/41m2EhP9ztL._SY445_SX342_QL70_FMwebp_.jpg')">Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="part-card">
+      <img src="https://m.media-amazon.com/images/I/411VKtACqqL._SY300_SX300_QL70_FMwebp_.jpg" alt="Indicator">
+      <div class="part-content">
+        <h4>ELTRON TURBO KTM Turn Signals Indicator Light Blinker Yellow Light Compatible for KTM</h4>
+        <div class="price-section">
+          <span class="discounted-price">₹349</span>
+          <span class="original-price">₹999.00</span>
+          <span class="discount">-65%</span>
+          </div>
+           <button class="add-cart-btn" onclick="addToCart('Pro Disc', 349,'https://m.media-amazon.com/images/I/411VKtACqqL._SY300_SX300_QL70_FMwebp_.jpg')">Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="part-card">
+      <img src="https://m.media-amazon.com/images/I/41U0xotZ9rL._SX300_SY300_QL70_FMwebp_.jpg" alt="Side Stand Extender">
+      <div class="part-content">
+        <h4>SGTB Side Stand Extender for KTM RC Duke 125 200 250 390 Orange & Black Color </h4>
+        <div class="price-section">
+          <span class="discounted-price">₹299</span>
+          <span class="original-price">₹999.00</span>
+          <span class="discount">-70%</span>
+          </div>
+           <button class="add-cart-btn" onclick="addToCart('Pro Disc', 299,'https://m.media-amazon.com/images/I/41U0xotZ9rL._SX300_SY300_QL70_FMwebp_.jpg')">Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="part-card">
+      <img src="https://m.media-amazon.com/images/I/61m8Ays-2WL._SX522_.jpg" alt="Footrest">
+      <div class="part-content">
+        <h4>Auto Infinity (Updated) Pillion Footrest Compatible With Bajaj Dominar 250/400</h4>
+        <div class="price-section">
+          <span class="discounted-price">₹999</span>
+          <span class="original-price">₹1,499.00</span>
+          <span class="discount">-33%</span>
+           </div>
+           <button class="add-cart-btn" onclick="addToCart('Pro Disc', 999,'https://m.media-amazon.com/images/I/61m8Ays-2WL._SX522_.jpg')">Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="part-card">
+      <img src="https://m.media-amazon.com/images/I/41or2B7jhUL.jpg" alt="Backrest">
+      <div class="part-content">
+        <h4>ASH Backrest for Bajaj Dominar 400 250 Heavy</h4>
+        <div class="price-section">
+          <span class="discounted-price">₹589</span>
+          <span class="original-price">₹1,190.00</span>
+          <span class="discount">-51%</span>
+          </div>
+           <button class="add-cart-btn" onclick="addToCart('Pro Disc', 589,'https://m.media-amazon.com/images/I/41or2B7jhUL.jpg')">Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="part-card">
+      <img src="https://m.media-amazon.com/images/I/51AoPmIPSgL._SX522_.jpg" alt="Slider Crash Protection Guard">
+      <div class="part-content">
+        <h4>MOTO GENIUS Frame Slider Crash Protection Guard for Dominar 250 & 400 </h4>
+          <div class="price-section">
+          <span class="discounted-price">₹1,939</span>
+          <span class="original-price">₹3,399.00</span>
+          <span class="discount">-43%</span>
+          </div>
+           <button class="add-cart-btn" onclick="addToCart('Pro Disc', 1939,'https://m.media-amazon.com/images/I/51AoPmIPSgL._SX522_.jpg')">Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="part-card">
+      <img src="https://m.media-amazon.com/images/I/71aJR8J72RL._SX522_.jpg" alt="Motorcycle Tail Bag">
+      <div class="part-content">
+        <h4>MOTARD Blackcat Motor Bike 65+15 Liters | 100% Waterproof Motorcycle Tail Bag </h4>
+        <div class="price-section">
+          <span class="discounted-price">₹3,699</span>
+          <span class="original-price">₹4,999.00</span>
+          <span class="discount">-26%</span>
+           </div>
+           <button class="add-cart-btn" onclick="addToCart('Pro Disc', 3699,'https://m.media-amazon.com/images/I/71aJR8J72RL._SX522_.jpg')">Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="part-card">
+      <img src="https://m.media-amazon.com/images/I/51579AhOYwL._SX466_.jpg" alt="Screen Guard">
+      <div class="part-content">
+        <h4>Renoluck Screen Guard for Pulsar NS & RS 200, AS 150 & 200 Bikes </h4>
+        <div class="price-section">
+          <span class="discounted-price">₹299</span>
+          <span class="original-price">₹499.00</span>
+          <span class="discount">-40%</span>
+          </div>
+           <button class="add-cart-btn" onclick="addToCart('Pro Disc', 299,'https://m.media-amazon.com/images/I/51579AhOYwL._SX466_.jpg')">Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="part-card">
+      <img src="https://m.media-amazon.com/images/I/61hs5etvDlL._SY450_.jpg" alt="Tank Pad ">
+      <div class="part-content">
+        <h4>SARTE SA66S66 Bike Tank Pad Sticker Fuel Cap Protector Compatible With Pulsar ns 200 </h4>
+        <div class="price-section">
+          <span class="discounted-price">₹215</span>
+          <span class="original-price">₹274.00</span>
+          <span class="discount">-22%</span>
+          </div>
+           <button class="add-cart-btn" onclick="addToCart('Pro Disc', 215,'https://m.media-amazon.com/images/I/61hs5etvDlL._SY450_.jpg')">Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="part-card">
+      <img src="https://m.media-amazon.com/images/I/61xVoMlMBOL._SY450_.jpg" alt="face mask">
+      <div class="part-content">
+        <h4>Allextreme Polyester Full Face Anti-Pollution Balaclava Full Mask   </h4>
+        <div class="price-section">
+          <span class="discounted-price">₹251</span>
+          <span class="original-price">₹299.00</span>
+          <span class="discount">-6%</span>
+          </div>
+           <button class="add-cart-btn" onclick="addToCart('Pro Disc',251,'https://m.media-amazon.com/images/I/61xVoMlMBOL._SY450_.jpg')">Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="part-card">
+      <img src="https://m.media-amazon.com/images/I/71DfL1alo2L._SX466_.jpg" alt="Radiator Grill">
+      <div class="part-content">
+        <h4>ASH Premimum Quality Metal Radiator Grill Guard for Bajaj Pulsar RS200 NS200 Model Frame Guard </h4>
+        <div class="price-section">
+          <span class="discounted-price">₹549</span>
+          <span class="original-price">₹1,300.00</span>
+          <span class="discount">-58%</span>
+          </div>
+           <button class="add-cart-btn" onclick="addToCart('Pro Disc', 549,'https://m.media-amazon.com/images/I/71DfL1alo2L._SX466_.jpg')">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+
+  
+
+</body>
+ <script>
+   // cart Button 
+  function addtoCart() {
+    window.location.href = "cart.html";
+  }
+
+  // Payment 
+  function addToCart(title, price, image) {
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    cart.push({ title, price, image });
+    localStorage.setItem("cart", JSON.stringify(cart));
+    window.location.href = "cart.html";
+  }
+  </script>
+
+
+
+</html>

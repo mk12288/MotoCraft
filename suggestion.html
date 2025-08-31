@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Suggestions | MotoCraft</title>
+  <style>
+      /* Navigation over image */
+
+.overlay-nav {
+  position: fixed;  /* Changed from absolute to fixed */
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 15px 20px;
+  color: rgb(62, 41, 41);
+  z-index: 1000;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+.navbar-links {
+  display: flex;
+  align-items: center;
+}
+
+.nav-items a {
+  text-decoration: none;
+  font-weight: bold;
+  padding: 15px 18px;
+  transition: background 0.3s;
+  margin-left: 20px;
+}
+
+.nav-items a:hover {
+  background-color: rgba(255, 255, 255, 0.918);
+  border-radius: 5px;
+}
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f4f4f4;
+      margin: 0;
+      padding: 40px;
+      text-align: center;
+    }
+
+    h1 {
+      margin-bottom: 40px;
+      color: #2c3e50;
+    }
+
+    .image-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .image-grid img {
+      width: 100%;
+      height: 450px;
+      object-fit: cover;
+      border-radius: 15px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .image-grid img:hover {
+      transform: scale(1.05);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+    }
+  </style>
+</head>
+<body>
+
+    <!--Navbar-->
+      <nav class="overlay-nav">
+        <i class="fas fa-motorcycle"></i> 
+             <div class="navbar-links">
+                <div class="nav-items">
+                  <a href="index.html">Home</a>
+                  <a href="bikedetail.html">Bike Details</a>
+                  <a href="parts.html">Motor Parts</a>
+                  <a href="suggestion.html">Suggestion</a>
+                  <a href="contact.html">contact Us</a>
+            </div>
+        </div>
+    </nav>
+
+  <h1>Bike Modification Suggestions</h1>
+
+ <div class="image-grid" id="suggestionContainer"></div>
+    
+<script>
+  const model = localStorage.getItem("bikeModel");
+  const container = document.getElementById("suggestionContainer");
+
+  // Update this with the correct paths inside your project
+  const suggestionImages = {
+    ns200: [
+      "https://i.pinimg.com/1200x/02/a5/7e/02a57e9f3a191ef972c3ed61269433c1.jpg",
+      "https://i.pinimg.com/1200x/75/93/8e/75938eabd458177be7c34a8279d4c8c6.jpg",
+      "https://i.pinimg.com/1200x/6b/b1/3c/6bb13c0e7076973ad75b2267e2efa16a.jpg",
+      "https://i.pinimg.com/1200x/eb/e8/c2/ebe8c27da1a5ea5bdd42721cb22eeadb.jpg",
+      "https://i.pinimg.com/736x/6c/bd/ef/6cbdefe6c2a8cd894ccc3888aeaeafad.jpg",
+      "https://i.pinimg.com/1200x/2f/76/05/2f7605991ed4d1e93f4c572556dc1740.jpg"
+    ],
+    Dominar250: [
+      "https://i.pinimg.com/736x/35/c2/7a/35c27a345aaafa632c009c6e55ea8966.jpg",
+      "https://i.pinimg.com/736x/5f/91/ec/5f91ec4a9ac69d82439bb7650a9a2a74.jpg",
+      "https://i.pinimg.com/736x/2b/f1/06/2bf106862fd1590356ca551fb027ff7c.jpg",
+      "https://i.pinimg.com/736x/1d/0c/ce/1d0cce8691311f02eb1d7e6864755433.jpg",
+      "https://i.pinimg.com/736x/f7/42/f8/f742f848a7ced0bd885b8f18bcd04a92.jpg",
+      "https://i.pinimg.com/736x/19/12/fb/1912fba2ec4b5dd2ec5233e887c7ed23.jpg"
+
+    ],
+    duke200: [
+      "https://i.pinimg.com/736x/65/8d/2d/658d2dab9db2154214bb0e3d8dde06b4.jpg",
+      "https://i.pinimg.com/1200x/87/72/7d/87727d368296777919c0cc6b0467fb6c.jpg",
+      "https://i.pinimg.com/736x/9a/70/81/9a708129d9a56e37f54a9698453a1387.jpg",
+      "https://i.pinimg.com/736x/bd/cc/9a/bdcc9a14e73eda5f0b5e30f4c666fd36.jpg",
+      "https://i.pinimg.com/736x/45/34/c2/4534c2a39c2bc42596f02e7a22bb8235.jpg",
+      "https://i.pinimg.com/1200x/cf/0a/ae/cf0aaefa2ca6d6c9ffd2ee4de547a8a9.jpg"
+    ],
+    RC200: [
+      "https://i.pinimg.com/1200x/bb/1a/cf/bb1acf8c818f5bd999847037fc2d1895.jpg",
+      "https://i.pinimg.com/736x/cd/80/aa/cd80aa456d37ade43f06cf3449bab56b.jpg",
+      "https://i.pinimg.com/736x/51/27/22/512722a0dbe2f9358678e03db1f47035.jpg",
+      "https://i.pinimg.com/736x/22/6f/45/226f45cefd0ae02866c62a1ace015cf9.jpg",
+      "https://i.pinimg.com/736x/d0/3e/70/d03e707f28ed5ab4764730b733778d24.jpg",
+      "https://i.pinimg.com/736x/01/78/da/0178dae25fa35b9f1b14da664b4b4cd3.jpg"
+    ]
+  };
+
+  // Clear container first
+  container.innerHTML = "";
+
+  if (suggestionImages[model]) {
+    suggestionImages[model].forEach(src => {
+      const img = document.createElement("img");
+      img.src = src;
+      img.alt = model;
+      img.style.width = "300px";
+      img.style.margin = "15px";
+      img.style.borderRadius = "10px";
+      img.style.boxShadow = "0 4px 8px rgba(0,0,0,0.2)";
+      container.appendChild(img);
+    });
+  } else {
+    container.innerHTML = `<p>No suggestions found for selected model.</p>`;
+  }
+</script>
+
+</body>
+</html>

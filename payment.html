@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Payment | MotoCraft</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to right, #1e88e5, #42a5f5);
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .payment-container {
+      background: white;
+      color: #333;
+      padding: 40px;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+      text-align: center;
+      max-width: 400px;
+    }
+
+    .payment-container h2 {
+      margin-bottom: 20px;
+      color: #1e88e5;
+    }
+
+    .payment-container img {
+      width: 250px;
+      height: 250px;
+      object-fit: contain;
+      margin-bottom: 20px;
+    }
+
+    .upi-id {
+      font-size: 18px;
+      font-weight: bold;
+      color: #333;
+      background: #e3f2fd;
+      padding: 10px;
+      border-radius: 5px;
+    }
+
+    .note {
+      font-size: 14px;
+      margin-top: 15px;
+      color: #666;
+    }
+  </style>
+</head>
+<body>
+  <div class="payment-container">
+    <h2>Scan to Pay</h2>
+    <img src="https://i.sstatic.net/nmUej.png" alt="MotoCraft UPI QR">
+    <div class="upi-id">motocraft@upi</div>
+    <div class="note">Please complete your payment and show confirmation to proceed.</div>
+  </div>
+</body>
+</html>
